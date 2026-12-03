@@ -1,7 +1,7 @@
 <?php
 // Receives the intake form, saves it, emails a copy.
 const NOTIFY = 'mike@thedayoneplaybook.com';
-const FROM   = 'forms@thedayoneplaybook.com';
+const FROM   = 'mike@thedayoneplaybook.com';
 
 header('Content-Type: application/json');
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') { http_response_code(405); echo '{"ok":false}'; exit; }
