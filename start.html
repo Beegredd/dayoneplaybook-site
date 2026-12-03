@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Start your manual | The Day One Playbook</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="index.html"><b>1</b> The Day One Playbook</a><span class="small" id="saved">Progress saves on this phone</span></div></nav>
+<main class="form">
+  <div class="bar"><div class="small" id="stepname" style="font-weight:700;margin-bottom:6px"></div><div class="track"><div class="fill" id="fill"></div></div></div>
+  <form id="f" novalidate></form>
+  <div class="done-box" id="done" hidden>
+    <h2>Got it. You're done.</h2>
+    <p style="margin:0 auto 1em">Your manual will be in your inbox within 72 hours. Look it over, and pay the invoice only if it's useful.</p>
+    <a class="btn ghost" href="index.html">Back to the home page</a>
+  </div>
+</main>
+<div class="nav" id="navbar"><div class="in">
+  <button class="btn ghost" type="button" id="back">Back</button>
+  <div class="err" id="err" role="alert"></div>
+  <button class="btn" type="button" id="next">Next</button>
+</div></div>
+
+<script>{
+const S=[
+{t:"The basics",q:[
+ {id:"biz",k:"text",l:"Business name",req:1},
+ {id:"owner",k:"text",l:"Your name",req:1},
+ {id:"email",k:"email",l:"Best email for your manual",req:1},
+ {id:"plan",k:"one",l:"What are you getting?",o:["The Manual ($297)","Manual + Assistant ($697, then $49/mo)","Not sure yet"],req:1},
+ {id:"size",k:"one",l:"How many cleaners do you have?",o:["Just me","2–5","6–15","16–30","30+"]},
+ {id:"teams",k:"one",l:"How do your cleaners work?",o:["Solo","Teams of 2","Teams of 3+","A mix"]},
+ {id:"services",k:"many",l:"Services you offer",o:["Standard recurring","Deep clean","Move-in / move-out","Post-construction","Airbnb turnover","Office / commercial","Windows","Inside fridge / oven","Laundry"],other:1},
+ {id:"software",k:"one",l:"Scheduling software",o:["Jobber","Housecall Pro","ZenMaid","Launch27","BookingKoala","MaidCentral","Google Calendar","Paper / whiteboard"],other:1},
+ {id:"travel",k:"one",l:"How do cleaners get to jobs?",o:["Their own car","Company vehicle","A mix"]}
+]},
+{t:"Before the job",q:[
+ {id:"sched",k:"one",l:"When do cleaners get their schedule?",o:["Night before","Morning of","Weekly","In the app, anytime"]},
+ {id:"window",k:"one",l:"Arrival time you promise customers",o:["Exact time","30-minute window","1-hour window","2 hours or more"]},
+ {id:"late",k:"one",l:"Running late, the cleaner should…",o:["Text the customer directly","Tell the office, office tells customer","Update it in the app"],other:1},
+ {id:"supplies",k:"one",l:"Who supplies products and equipment?",o:["We do, always","The customer, always","Depends on the customer"]},
+ {id:"products",k:"many",l:"Product rules",o:["Green / non-toxic only","Customer preferences noted per home","A set company kit","No bleach in certain homes","Color-coded microfiber"],other:1},
+ {id:"entry",k:"many",l:"How do cleaners get in?",o:["Customer is home","Lockbox code","Company keeps a key","Garage code","Smart lock"]}
+]},
+{t:"In the home",q:[
+ {id:"order",k:"one",l:"Cleaning order",o:["Top to bottom, back to front","Room by room in a set order","Kitchen and baths first","No set order — make one for us"]},
+ {id:"shoes",k:"one",l:"Shoes",o:["Shoe covers always","Shoes off","Customer's choice"]},
+ {id:"pets",k:"many",l:"Pets",o:["Never let pets outside","Pet notes saved per customer","Cleaners can refuse an aggressive pet"]},
+ {id:"never",k:"many",l:"Things cleaners must never do",o:["Move heavy furniture","Climb above a step stool","Handle cash or valuables","Use the bathroom without asking","Bring guests or kids","Post photos of homes","Take breaks inside","Smoke on the property"],other:1},
+ {id:"photos",k:"one",l:"Before and after photos",o:["Every job","Deep cleans only","Never"]},
+ {id:"finish",k:"many",l:"Before leaving, cleaners…",o:["Walk through every room","Lock up and reset the alarm","Turn off lights and fans","Leave a note or card","Text the office \"done\""]}
+]},
+{t:"When things go wrong",q:[
+ {id:"broken",k:"one",l:"Something gets broken",o:["Photo + tell the office right away","Tell the customer directly","Leave a note"],other:1},
+ {id:"missed",k:"one",l:"Customer says something wasn't done",o:["Free re-clean within 24 hours","Free re-clean within 48 hours","Partial refund","Case by case"]},
+ {id:"lockout",k:"one",l:"Customer isn't home and they can't get in",o:["Wait 15 minutes, then leave and charge a lockout fee","Call the office and wait for instructions"],other:1},
+ {id:"fee",k:"text",l:"Lockout or late-cancel fee (leave blank if none)",hint:"Example: $50, or 50% of the clean"},
+ {id:"unsafe",k:"one",l:"Something feels unsafe",o:["Leave immediately, then call the office","Call the owner first"],other:1},
+ {id:"sick",k:"one",l:"A cleaner is sick",o:["Call the owner by a set time","Text the team group","Mark it in the app"],other:1}
+]},
+{t:"Pay and people",q:[
+ {id:"type",k:"one",l:"Cleaners are…",o:["W-2 employees","1099 contractors","A mix"]},
+ {id:"pay",k:"one",l:"They're paid…",o:["Hourly","Per job","A percentage of the job","A mix"]},
+ {id:"tips",k:"one",l:"Tips",o:["100% to the cleaner","Split with the team","Not allowed"]},
+ {id:"shadow",k:"one",l:"New hires shadow for…",o:["1 day","2–3 days","A week","No shadowing"]},
+ {id:"uniform",k:"one",l:"Uniform",o:["Company shirt","Dress code only","None"]}
+]},
+{t:"The stuff only you know",note:"All optional. Type, or tap the mic on your keyboard and just talk.",q:[
+ {id:"mistake",k:"long",l:"What's the #1 mistake new cleaners make, and what should they do instead?"},
+ {id:"kitchen",k:"long",l:"How does your best cleaner do a kitchen, start to finish?"},
+ {id:"upset",k:"long",l:"What do you say to an upset customer? Use your own words."},
+ {id:"weird",k:"long",l:"One rule that sounds weird but exists for a reason?"},
+ {id:"repeat",k:"long",l:"What question are you sick of answering?"}
+]},
+{t:"The assistant",only:"Manual + Assistant ($697, then $49/mo)",q:[
+ {id:"who",k:"one",l:"Who will ask it questions?",o:["Cleaners","Office staff","Both"]},
+ {id:"tone",k:"one",l:"How should it talk?",o:["Like me — casual","Professional","English and Spanish"]},
+ {id:"escalate",k:"many",l:"It should tell them to call you about…",o:["Emergencies","Anything about pay","Anything it isn't sure about"]}
+]},
+{t:"Last thing",q:[
+ {id:"else",k:"long",l:"Anything else we should know?"}
+]}
+];
+const KEY="d1p-intake";let A={},i=0;
+try{A=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const p=new URLSearchParams(location.search).get('plan');
+if(p&&!A.plan)A.plan=p==="bundle"?"Manual + Assistant ($697, then $49/mo)":"The Manual ($297)";
+const f=document.getElementById('f'),err=document.getElementById('err'),nx=document.getElementById('next'),bk=document.getElementById('back');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){}};
+const steps=()=>S.filter(s=>!s.only||A.plan===s.only);
+function render(){
+  const L=steps(),s=L[i];
+  document.getElementById('stepname').textContent=`Part ${i+1} of ${L.length} · ${s.t}`;
+  document.getElementById('fill').style.width=((i+1)/L.length*100)+'%';
+  bk.style.visibility=i?'visible':'hidden';nx.textContent=i===L.length-1?'Send it':'Next';
+  f.innerHTML=(s.note?`<p class="small">${esc(s.note)}</p>`:'')+s.q.map(q=>{
+    const v=A[q.id];
+    let h=`<div class="q"><h3>${esc(q.l)}${q.req?' *':''}</h3>`+(q.hint?`<div class="hint">${esc(q.hint)}</div>`:'');
+    if(q.k==='text'||q.k==='email')h+=`<input type="${q.k}" name="${q.id}" value="${esc(v||'')}" autocomplete="${q.k==='email'?'email':'off'}">`;
+    else if(q.k==='long')h+=`<textarea name="${q.id}">${esc(v||'')}</textarea>`;
+    else{const t=q.k==='one'?'radio':'checkbox',sel=[].concat(v||[]);
+      h+=`<div class="opts">`+q.o.map(o=>`<label class="opt"><input type="${t}" name="${q.id}" value="${esc(o)}" ${sel.includes(o)?'checked':''}>${esc(o)}</label>`).join('')+`</div>`;
+      if(q.other)h+=`<input type="text" name="${q.id}_other" placeholder="Something else? Type it here" value="${esc(A[q.id+'_other']||'')}" style="margin-top:10px">`}
+    return h+'</div>'}).join('');
+  err.textContent='';window.scrollTo(0,0)}
+function collect(){
+  const s=steps()[i];
+  for(const q of s.q){
+    if(q.k==='one'){const c=f.querySelector(`input[name="${q.id}"]:checked`);A[q.id]=c?c.value:''}
+    else if(q.k==='many')A[q.id]=[...f.querySelectorAll(`input[name="${q.id}"]:checked`)].map(x=>x.value);
+    else A[q.id]=f.elements[q.id].value.trim();
+    if(q.other)A[q.id+'_other']=f.elements[q.id+'_other'].value.trim()}
+  save();
+  for(const q of s.q){if(q.req&&!A[q.id])return `Please answer: ${q.l}`;
+    if(q.k==='email'&&A[q.id]&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(A[q.id]))return 'That email doesn\'t look right.'}
+  return ''}
+nx.addEventListener('click',async()=>{
+  const e=collect();if(e){err.textContent=e;return}
+  const L=steps();
+  if(i<L.length-1){i++;render();return}
+  nx.disabled=true;nx.textContent='Sending…';
+  try{
+    const r=await fetch('submit.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(A)});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||!j.ok)throw new Error(j.error||'Server error');
+    try{localStorage.removeItem(KEY)}catch(x){}
+    f.hidden=true;document.querySelector('.bar').hidden=true;document.getElementById('navbar').hidden=true;document.getElementById('done').hidden=false;
+  }catch(x){err.textContent='That didn\'t send. Your answers are saved here. Try again in a minute.';nx.disabled=false;nx.textContent='Send it'}
+});
+bk.addEventListener('click',()=>{collect();if(i>0){i--;render()}});
+render();
+}</script>
+</body>
+</html>
