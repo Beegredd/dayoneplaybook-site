@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sample manual: Brightside Home Cleaning | The Day One Playbook</title>
+<meta name="description" content="A full sample training manual for a made-up cleaning company, so you can see exactly what you'd get.">
+<meta name="theme-color" content="#0f766e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f1f3d;--mute:#51607a;--line:#e3e8ef;--teal:#0f766e;--teal-l:#d7efe9;--mint:#eef7f4;--amber:#f59e0b;--warm:#fbfaf7}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--warm);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.12;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(30px,4.4vw,44px)}h2{font-size:clamp(24px,3vw,30px);padding-top:8px}h3{font-size:19px;margin-top:1.4em}
+p,li{max-width:66ch}a{color:var(--teal)}
+.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+.top .in{max-width:1180px;margin:0 auto;padding:12px max(5vw,18px);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font:800 18px Archivo,sans-serif;color:var(--ink);text-decoration:none;display:flex;gap:8px;align-items:center}
+.logo b{background:var(--teal);color:#fff;border-radius:6px;padding:1px 8px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:10px;background:var(--amber);color:var(--ink);font:700 16px Inter,sans-serif;text-decoration:none;white-space:nowrap}
+.banner{background:var(--ink);color:#fff;padding:14px max(5vw,18px);text-align:center;font-size:15px}
+.banner b{color:var(--amber)}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(24px,4vw,56px) max(5vw,18px);display:grid;grid-template-columns:260px minmax(0,1fr);gap:48px}
+nav.toc{position:sticky;top:96px;align-self:start;font-size:15px}
+nav.toc ol{list-style:none;padding:0;margin:0}nav.toc li{margin:0}
+nav.toc a{display:block;padding:7px 10px;border-radius:8px;color:var(--mute);text-decoration:none}
+nav.toc a:hover,nav.toc a.on{background:var(--teal-l);color:var(--ink);font-weight:600}
+.cover{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;margin-bottom:36px}
+.meta{font-size:14px;color:var(--mute)}
+section.ch{background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,36px);margin-bottom:24px}
+.num{color:var(--teal);font-weight:800;margin-right:6px}
+ol.steps{padding-left:22px}ol.steps li{margin-bottom:8px}
+.say{background:var(--mint);border-left:4px solid var(--teal);padding:12px 16px;border-radius:0 10px 10px 0;margin:12px 0}
+.never{background:#fff7e6;border-left:4px solid var(--amber);padding:12px 16px;border-radius:0 10px 10px 0;margin:12px 0}
+.tag{display:inline-block;font-size:12px;font-weight:700;background:var(--teal-l);color:var(--teal);border-radius:99px;padding:2px 10px;margin-left:6px;vertical-align:middle}
+.check{list-style:none;padding:0}.check li{padding:8px 0 8px 34px;border-bottom:1px solid var(--line);position:relative}
+.check li::before{content:"";position:absolute;left:0;top:10px;width:20px;height:20px;border:2px solid var(--ink);border-radius:5px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+table{border-collapse:collapse;width:100%;font-size:16px}td,th{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}th{font-size:14px;color:var(--mute)}
+.end{text-align:center;padding:40px 18px 80px}
+@media(max-width:860px){.wrap{grid-template-columns:1fr;gap:0}nav.toc{position:static;margin-bottom:24px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px}.grid2{grid-template-columns:1fr}}
+@media print{.top,.banner,nav.toc,.end{display:none}.wrap{display:block}section.ch,.cover{border:0;page-break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="top"><div class="in"><a class="logo" href="index.html"><b>1</b> The Day One Playbook</a><a class="btn" href="start.html">Get yours</a></div></div>
+<div class="banner"><b>This is a sample.</b> Brightside Home Cleaning is a made-up company. Your manual is written from your answers, with your rules, your prices and your wording.</div>
+
+<div class="wrap">
+<nav class="toc" aria-label="Manual sections"><ol>
+  <li><a href="#s1">1. Welcome</a></li>
+  <li><a href="#s2">2. Before the job</a></li>
+  <li><a href="#s3">3. In the home</a></li>
+  <li><a href="#s4">4. When things go wrong</a></li>
+  <li><a href="#s5">5. Room-by-room checklists</a></li>
+  <li><a href="#s6">6. Pay, time off and people</a></li>
+  <li><a href="#s7">7. Quick answers</a></li>
+</ol></nav>
+
+<main>
+<div class="cover">
+  <p class="meta">Brightside Home Cleaning · Team Training Manual · Version 1</p>
+  <h1>How we clean, and how we handle everything else</h1>
+  <p>Read this before your first shadow day. Keep the link on your phone. If something's not in here, call the office. Don't guess.</p>
+  <p class="meta" style="margin:0">Office: (715) 555-0142 · Owner: Dana · Office hours 7:00am–5:00pm, Mon–Sat</p>
+</div>
+
+<section class="ch" id="s1"><h2><span class="num">1</span>Welcome</h2>
+  <h3><span class="num">1.1</span>What we promise customers</h3>
+  <p>Every home looks like the same careful person cleaned it every time, no matter who's on the team that day. That's the whole job. This manual exists so you don't have to figure it out alone.</p>
+  <h3><span class="num">1.2</span>How your first week works</h3>
+  <ol class="steps">
+    <li><b>Days 1–2:</b> Shadow a lead cleaner. Watch, ask, and do the rooms they hand you.</li>
+    <li><b>Day 3:</b> You clean, the lead checks. They'll tell you what to fix before the customer sees it.</li>
+    <li><b>Days 4–5:</b> You're on a team. Your lead does a final walk-through with you.</li>
+    <li>After week one, Dana checks in by phone. Bring your questions.</li>
+  </ol>
+</section>
+
+<section class="ch" id="s2"><h2><span class="num">2</span>Before the job</h2>
+  <h3><span class="num">2.1</span>Getting in <span class="tag">Asked a lot</span></h3>
+  <p>Each customer's entry notes are in the app: lockbox code, garage code, or "customer home."</p>
+  <ol class="steps">
+    <li>Text the office "arrived" with the customer's last name when you pull up.</li>
+    <li>Use only the entry method in the app. Never ask a neighbor to let you in.</li>
+    <li><b>Lockbox code won't work and nobody's home:</b> try the code once more, slowly. Text the office the customer's name and address. Wait 15 minutes. If there's no answer, go to your next job. The office will reschedule and handle the lockout fee.</li>
+  </ol>
+  <h3><span class="num">2.2</span>Running late</h3>
+  <p>We promise customers a 1-hour arrival window. If you'll miss it, text the office before the window ends. The office tells the customer. Don't text customers yourself about timing.</p>
+  <h3><span class="num">2.3</span>Supplies</h3>
+  <p>We bring everything. Check your caddy every morning against the card taped inside the lid. Microfiber is color-coded:</p>
+  <table><tr><th>Color</th><th>Use it for</th></tr>
+    <tr><td>Blue</td><td>Glass and mirrors</td></tr>
+    <tr><td>Green</td><td>Kitchen counters and appliances</td></tr>
+    <tr><td>Yellow</td><td>Bathroom sinks, tubs, showers</td></tr>
+    <tr><td>Red</td><td>Toilets only. Never anywhere else.</td></tr></table>
+  <p>Some homes are "green only" (no bleach, no strong scents). It's flagged in the app. When in doubt, use the green-label bottle.</p>
+</section>
+
+<section class="ch" id="s3"><h2><span class="num">3</span>In the home</h2>
+  <h3><span class="num">3.1</span>Shoes</h3>
+  <p>Shoe covers go on before you step through the door, every home, every time, even if the customer says it's fine.</p>
+  <h3><span class="num">3.2</span>Cleaning order</h3>
+  <p>Top to bottom, back to front. Dust high before you wipe low. Start in the room farthest from the exit and work back toward the door, so you never walk on a floor you just finished.</p>
+  <h3><span class="num">3.3</span>Photos</h3>
+  <p>Take before and after photos of kitchens and bathrooms on every deep clean. Upload them in the app. Never post photos of a customer's home anywhere else.</p>
+  <h3><span class="num">3.4</span>Pets <span class="tag">Asked a lot</span></h3>
+  <ol class="steps">
+    <li>Check the pet notes in the app before you open the door.</li>
+    <li>Keep outside doors closed. Don't prop them open to carry things in.</li>
+    <li><b>A dog gets out:</b> don't chase it into the street. Call the dog's name calmly and crouch down. Call the customer right away, then text the office. Stay until the dog is back inside or the customer says you can go.</li>
+    <li>If a pet is aggressive, leave that room or the home and call the office. You're never required to clean around an animal that scares you.</li>
+  </ol>
+  <h3><span class="num">3.5</span>Never</h3>
+  <div class="never">
+    <b>Never:</b> move heavy furniture, climb higher than our 2-step stool, touch cash, jewelry or medications, use the customer's bathroom without asking, bring a guest or your kids, take breaks inside the home, or smoke on the property.
+  </div>
+  <h3><span class="num">3.6</span>Before you leave</h3>
+  <ul class="check"><li>Walk through every room you cleaned</li><li>Lights and fans off, unless they were on when you got there</li><li>Doors locked, alarm reset if the app says so</li><li>Leave a Brightside card on the kitchen counter</li><li>Text the office "done" with the customer's last name</li></ul>
+</section>
+
+<section class="ch" id="s4"><h2><span class="num">4</span>When things go wrong</h2>
+  <h3><span class="num">4.1</span>Something breaks</h3>
+  <ol class="steps"><li>Stop. Take a photo of it exactly as it is.</li><li>Text the photo to the office right away with what happened.</li><li>Don't try to fix it, hide it, or offer to pay for it. The office handles it with the customer. Accidents happen. Hiding one is what gets people let go.</li></ol>
+  <h3><span class="num">4.2</span>Callbacks: "something wasn't done" <span class="tag">Asked a lot</span></h3>
+  <div class="say">Say: "I'm sorry about that. Let me get it fixed." Don't argue, and don't explain why it happened.</div>
+  <ol class="steps">
+    <li>If you're still at the home, fix it now and take a photo of the finished area.</li>
+    <li>If you've already left, text the office the customer's name, the room and what was missed within 15 minutes.</li>
+    <li>The office schedules a free re-clean within 24 hours. Don't promise a refund yourself.</li>
+    <li>Log it in the app under "Callbacks." Callbacks count toward your monthly quality check.</li>
+  </ol>
+  <h3><span class="num">4.3</span>You feel unsafe</h3>
+  <p>Leave first, call second. Get to your car, then call the office. Nothing in a customer's home is worth your safety, and you'll never be in trouble for leaving.</p>
+  <h3><span class="num">4.4</span>You're sick</h3>
+  <p>Call Dana by 6:30am the day of. A text isn't enough. Calling by 6:30 gives the office time to cover your homes.</p>
+</section>
+
+<section class="ch" id="s5"><h2><span class="num">5</span>Room-by-room checklists</h2>
+  <div class="grid2">
+    <div><h3><span class="num">5.1</span>Kitchen</h3><ul class="check"><li>Dust tops of cabinets and fridge (stool)</li><li>Wipe cabinet fronts and handles</li><li>Counters and backsplash, move small appliances</li><li>Appliance fronts, microwave inside and out</li><li>Stovetop and knobs</li><li>Sink scrubbed, faucet shined</li><li>Trash emptied, new bag</li><li>Floor vacuumed, then mopped</li></ul></div>
+    <div><h3><span class="num">5.2</span>Bathroom</h3><ul class="check"><li>Mirror (blue cloth)</li><li>Counter, sink, faucet (yellow)</li><li>Tub and shower, glass doors</li><li>Toilet, top to base (red, last)</li><li>Towels straightened</li><li>Trash emptied</li><li>Floor, behind the toilet too</li></ul></div>
+    <div><h3><span class="num">5.3</span>Bedrooms</h3><ul class="check"><li>Dust surfaces, lamps, headboard</li><li>Make bed if linens are left out</li><li>Mirrors</li><li>Vacuum, including under the bed edge</li></ul></div>
+    <div><h3><span class="num">5.4</span>Living areas</h3><ul class="check"><li>Dust shelves, TV stand, baseboards on deep cleans</li><li>Straighten pillows and throws</li><li>Glass tables (blue)</li><li>Vacuum furniture crumbs, then floors</li></ul></div>
+  </div>
+</section>
+
+<section class="ch" id="s6"><h2><span class="num">6</span>Pay, time off and people</h2>
+  <h3><span class="num">6.1</span>How you're paid</h3>
+  <p>Hourly, paid every other Friday by direct deposit. Your time starts when you text "arrived" at your first home and ends when you text "done" at your last.</p>
+  <h3><span class="num">6.2</span>Tips</h3>
+  <p>Tips are 100% yours. If a customer leaves one for the team, split it evenly with whoever cleaned that home.</p>
+  <h3><span class="num">6.3</span>Uniform</h3>
+  <p>Brightside shirt, dark pants, closed-toe shoes you can work in all day.</p>
+  <p class="meta">Pay, discipline and employment rules in your real manual should be reviewed by an HR professional or attorney.</p>
+</section>
+
+<section class="ch" id="s7"><h2><span class="num">7</span>Quick answers</h2>
+  <table>
+    <tr><th>If…</th><th>Then…</th></tr>
+    <tr><td>Customer offers you food or a drink</td><td>A drink is fine. Say thanks, no to food during the job.</td></tr>
+    <tr><td>Customer asks for something extra (oven, fridge, windows)</td><td>Say "I'll check with the office." Text them. Don't agree to extra work yourself.</td></tr>
+    <tr><td>You run out of a product</td><td>Text the office. Use the closest safe product, never mix chemicals.</td></tr>
+    <tr><td>You find something that looks like it needs repair (leak, mold)</td><td>Photo, text the office, keep cleaning around it.</td></tr>
+    <tr><td>Anything else</td><td>Call the office. Don't guess.</td></tr>
+  </table>
+</section>
+</main>
+</div>
+
+<div class="end"><h2>Want one written for your company?</h2><p style="margin:0 auto 18px">About 10 minutes of tapping on your phone. Yours in 72 hours.</p><a class="btn" href="start.html">Start the 10-minute form →</a></div>
+
+<script>{
+const links=[...document.querySelectorAll('nav.toc a')];
+const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}}},{rootMargin:'-30% 0px -60% 0px'});
+document.querySelectorAll('section.ch').forEach(s=>io.observe(s));
+}</script>
+</body>
+</html>

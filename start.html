@@ -32,7 +32,8 @@ const S=[
  {id:"biz",k:"text",l:"Business name",req:1},
  {id:"owner",k:"text",l:"Your name",req:1},
  {id:"email",k:"email",l:"Best email for your manual",req:1},
- {id:"plan",k:"one",l:"What are you getting?",o:["The Manual ($297)","Manual + Assistant ($697, then $49/mo)","Not sure yet"],req:1},
+ {id:"plan",k:"one",l:"What are you getting?",o:["Founding Manual ($97)"],req:1},
+ {id:"addons",k:"many",l:"Optional add-ons",o:["Printable checklist cards (+$27)","Spanish edition (+$47)"]},
  {id:"size",k:"one",l:"How many cleaners do you have?",o:["Just me","2–5","6–15","16–30","30+"]},
  {id:"teams",k:"one",l:"How do your cleaners work?",o:["Solo","Teams of 2","Teams of 3+","A mix"]},
  {id:"services",k:"many",l:"Services you offer",o:["Standard recurring","Deep clean","Move-in / move-out","Post-construction","Airbnb turnover","Office / commercial","Windows","Inside fridge / oven","Laundry"],other:1},
@@ -77,11 +78,6 @@ const S=[
  {id:"weird",k:"long",l:"One rule that sounds weird but exists for a reason?"},
  {id:"repeat",k:"long",l:"What question are you sick of answering?"}
 ]},
-{t:"The assistant",only:"Manual + Assistant ($697, then $49/mo)",q:[
- {id:"who",k:"one",l:"Who will ask it questions?",o:["Cleaners","Office staff","Both"]},
- {id:"tone",k:"one",l:"How should it talk?",o:["Like me — casual","Professional","English and Spanish"]},
- {id:"escalate",k:"many",l:"It should tell them to call you about…",o:["Emergencies","Anything about pay","Anything it isn't sure about"]}
-]},
 {t:"Last thing",q:[
  {id:"else",k:"long",l:"Anything else we should know?"}
 ]}
@@ -89,7 +85,7 @@ const S=[
 const KEY="d1p-intake";let A={},i=0;
 try{A=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 const p=new URLSearchParams(location.search).get('plan');
-if(p&&!A.plan)A.plan=p==="bundle"?"Manual + Assistant ($697, then $49/mo)":"The Manual ($297)";
+if(A.plan!=="Founding Manual ($97)")A.plan="Founding Manual ($97)";
 const f=document.getElementById('f'),err=document.getElementById('err'),nx=document.getElementById('next'),bk=document.getElementById('back');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){}};
