@@ -1,6 +1,6 @@
 <?php
 // Receives the intake form, saves it, emails a copy.
-const NOTIFY = '{{EMAIL}}';
+const NOTIFY = 'mike@thedayoneplaybook.com';
 const FROM   = 'forms@thedayoneplaybook.com';
 
 header('Content-Type: application/json');
