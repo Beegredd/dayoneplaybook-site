@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Start your manual | The Day One Playbook</title>
+<title>Start your playbook | The Day One Playbook</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -16,7 +16,7 @@
   <form id="f" novalidate></form>
   <div class="done-box" id="done" hidden>
     <h2>Got it. You're done.</h2>
-    <p style="margin:0 auto 1em">Your manual will be in your inbox within 72 hours. Look it over, and pay the invoice only if it's useful.</p>
+    <p style="margin:0 auto 1em">Your playbook will be in your inbox within 72 hours. Look it over, and pay the invoice only if it's useful.</p>
     <a class="btn ghost" href="index.html">Back to the home page</a>
   </div>
 </main>
@@ -31,9 +31,8 @@ const S=[
 {t:"The basics",q:[
  {id:"biz",k:"text",l:"Business name",req:1},
  {id:"owner",k:"text",l:"Your name",req:1},
- {id:"email",k:"email",l:"Best email for your manual",req:1},
- {id:"plan",k:"one",l:"What are you getting?",o:["Founding Manual ($97)"],req:1},
- {id:"addons",k:"many",l:"Optional add-ons",o:["Printable checklist cards (+$27)","Spanish edition (+$47)"]},
+ {id:"email",k:"email",l:"Best email for your playbook",req:1},
+ {id:"plan",k:"one",l:"What are you getting?",o:["Founding Playbook ($97)"],req:1},
  {id:"size",k:"one",l:"How many cleaners do you have?",o:["Just me","2–5","6–15","16–30","30+"]},
  {id:"teams",k:"one",l:"How do your cleaners work?",o:["Solo","Teams of 2","Teams of 3+","A mix"]},
  {id:"services",k:"many",l:"Services you offer",o:["Standard recurring","Deep clean","Move-in / move-out","Post-construction","Airbnb turnover","Office / commercial","Windows","Inside fridge / oven","Laundry"],other:1},
@@ -85,7 +84,8 @@ const S=[
 const KEY="d1p-intake";let A={},i=0;
 try{A=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 const p=new URLSearchParams(location.search).get('plan');
-if(A.plan!=="Founding Manual ($97)")A.plan="Founding Manual ($97)";
+if(A.plan!=="Founding Playbook ($97)")A.plan="Founding Playbook ($97)";
+delete A.addons;
 const f=document.getElementById('f'),err=document.getElementById('err'),nx=document.getElementById('next'),bk=document.getElementById('back');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){}};
